@@ -1,0 +1,44 @@
+name: Publish Arcade Alley
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v6
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare public files
+        run: |
+          mkdir public-site
+          cp index.html style.css game.js public-site/
+          cp -R games public-site/games
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public-site
+
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4
+
