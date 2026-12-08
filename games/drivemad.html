@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10121b">
+  <title>Drive Mad — Arcade Alley</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .drive-page{min-height:100vh;overflow:hidden;background:#10121b}
+    .drive-shell{max-width:1180px;margin:0 auto;padding:0 28px}
+    .drive-frame{display:block;width:100%;height:calc(100vh - 112px);min-height:420px;margin:18px 0 24px;border:1px solid #333644;border-radius:12px;background:#111}
+    @media(max-width:760px){.drive-shell{padding:0 12px}.drive-frame{height:calc(100vh - 94px);min-height:360px;margin-top:12px}}
+  </style>
+</head>
+<body class="game-page drive-page">
+  <div class="drive-shell">
+    <header class="game-top">
+      <a class="brand" href="../index.html"><span class="brand-mark">A</span> ARCADE<span class="brand-dim">ALLEY</span></a>
+      <a class="back-link" href="../index.html">← All games</a>
+    </header>
+    <main>
+      <iframe class="drive-frame" src="cldrivemad.html" title="Drive Mad" allow="fullscreen; autoplay" allowfullscreen></iframe>
+    </main>
+  </div>
+</body>
+</html>
+
