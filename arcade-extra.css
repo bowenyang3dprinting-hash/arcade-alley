@@ -1,0 +1,10 @@
+.card-red .card-art{background:linear-gradient(150deg,#62372f,#231c29)}
+.card-green .card-art{background:linear-gradient(150deg,#244b39,#1b2830)}
+.art-escape:before{content:"";position:absolute;width:130%;height:35px;left:-12%;top:60px;background:repeating-linear-gradient(90deg,#30303b 0 38px,#eee2a2 38px 55px);transform:rotate(-12deg);box-shadow:0 16px 24px #1118}
+.escape-road-car{position:absolute;left:40%;top:48px;padding:1px 8px;color:#fff;background:#ed7351;border:2px solid #ffd29c;border-radius:4px;transform:rotate(-12deg);box-shadow:0 6px 0 #8c4239}
+.escape-road-badge{position:absolute;right:20%;top:28px;color:#91dcff;font-size:28px;text-shadow:0 0 14px #75c8ff}
+.art-minecraft{background:linear-gradient(#6fb8d4 0 64%,#70ae56 64% 100%)!important}
+.minecraft-sun{position:absolute;right:20%;top:22px;width:28px;height:28px;background:#ffe179;box-shadow:0 0 20px #ffe17988}
+.minecraft-hill{position:absolute;left:-5%;right:-5%;bottom:22px;height:55px;background:linear-gradient(90deg,#398551 0 18%,#63a84e 18% 42%,#398551 42% 65%,#63a84e 65%);clip-path:polygon(0 45%,20% 45%,20% 10%,42% 10%,42% 38%,63% 38%,63% 0,82% 0,82% 35%,100% 35%,100% 100%,0 100%)}
+.minecraft-block{position:absolute;left:38%;bottom:45px;width:34px;height:34px;background:linear-gradient(180deg,#68ad48 0 32%,#95633b 32% 100%);border:2px solid #d6f28d;box-shadow:0 6px 0 #64452f;transform:rotate(-5deg)}
+
