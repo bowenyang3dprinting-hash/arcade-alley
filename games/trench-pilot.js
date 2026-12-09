@@ -52,6 +52,14 @@
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
     ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
   }
+  function extrudedPanel(points, depth, front, side, stroke = '#f5ffff', width = 1.5) {
+    const offset = { x: depth, y: depth * .65 };
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i], b = points[(i + 1) % points.length];
+      poly([a, b, { x: b.x + offset.x, y: b.y + offset.y }, { x: a.x + offset.x, y: a.y + offset.y }], side, stroke, width);
+    }
+    poly(points, front, stroke, width);
+  }
   function roundedRect(x, y, w, h, r, fill, stroke) {
     ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
     ctx.fillStyle = fill; ctx.fill();
@@ -112,7 +120,8 @@
     const faceColor = '#8b5361';
     for (const [lo, hi] of [[-1, gapLo], [gapHi, 1]]) {
       if (hi <= lo) continue;
-      poly([project(lo, -1, z), project(hi, -1, z), project(hi, 1, z), project(lo, 1, z)], faceColor, '#ff8895', 2);
+      const panel = [project(lo, -1, z), project(hi, -1, z), project(hi, 1, z), project(lo, 1, z)];
+      extrudedPanel(panel, 9 * panel[0].p, faceColor, '#573d48', '#ffb4bd', 2);
       const a = project(lo, -1, z), b = project(hi, 1, z);
       line(a, b, '#ffd1ca88', Math.max(1, z * 2));
       const center = project((lo + hi) / 2, 0, z);
@@ -131,15 +140,15 @@
 
   function drawGate(o) {
     const z = o.z, left = project(-.88, 0, z), right = project(.88, 0, z), core = project(0, 0, z);
-    const size = 24 * core.p;
+    const size = 34 * core.p;
     ctx.save();
     ctx.shadowBlur = 18 * core.p;
     ctx.shadowColor = o.hp ? '#ff3868' : '#54f6df';
     if (o.hp) line(left, right, '#ff315d', Math.max(3, 10 * core.p));
     for (const p of [left, right]) {
-      poly([{ x: p.x - 12 * core.p, y: p.y + 70 * core.p }, { x: p.x + 12 * core.p, y: p.y + 70 * core.p }, { x: p.x + 12 * core.p, y: p.y - 70 * core.p }, { x: p.x - 12 * core.p, y: p.y - 70 * core.p }], '#314552', '#8ce9f1', 1.5);
+      extrudedPanel([{ x: p.x - 12 * core.p, y: p.y + 70 * core.p }, { x: p.x + 12 * core.p, y: p.y + 70 * core.p }, { x: p.x + 12 * core.p, y: p.y - 70 * core.p }, { x: p.x - 12 * core.p, y: p.y - 70 * core.p }], 8 * core.p, '#53616a', '#26343e', '#d6faff', 1.5);
     }
-    roundedRect(core.x - size / 2, core.y - size / 2, size, size, 4 * core.p, o.hp ? '#ffbd65' : '#74ffe1', '#edffff');
+    extrudedPanel([{ x: core.x - size / 2, y: core.y - size / 2 }, { x: core.x + size / 2, y: core.y - size / 2 }, { x: core.x + size / 2, y: core.y + size / 2 }, { x: core.x - size / 2, y: core.y + size / 2 }], 7 * core.p, o.hp ? '#ffbd65' : '#74ffe1', '#b54844', '#fff3d3', 1.5);
     ctx.restore();
     if (o.hp) {
       ctx.fillStyle = '#ffffff'; ctx.font = `700 ${Math.max(9, 12 * core.p)}px system-ui`; ctx.textAlign = 'center';
@@ -151,7 +160,10 @@
     const p = project(o.x, o.y, o.z), r = 22 * p.p;
     ctx.save(); ctx.translate(p.x, p.y); ctx.scale(p.p, p.p);
     ctx.shadowBlur = 16; ctx.shadowColor = '#ff526f';
-    poly([{ x: -22, y: 16 }, { x: -18, y: -10 }, { x: -7, y: -20 }, { x: 15, y: -14 }, { x: 24, y: 10 }, { x: 9, y: 20 }], o.hp ? '#b74e61' : '#304850', '#ffd1c5', 2);
+    const body = [{ x: -23, y: 14 }, { x: -18, y: -10 }, { x: -7, y: -21 }, { x: 15, y: -15 }, { x: 24, y: 8 }, { x: 9, y: 21 }];
+    extrudedPanel(body, 9, o.hp ? '#b74e61' : '#304850', '#482c3c', '#ffd1c5', 2);
+    poly([{ x: -7, y: -18 }, { x: 10, y: -13 }, { x: 14, y: -2 }, { x: -5, y: -5 }], '#ffb6a0', '#ffe5dc', 1);
+    poly([{ x: -16, y: 4 }, { x: 8, y: 8 }, { x: 5, y: 16 }, { x: -14, y: 12 }], '#712f46', '#ed8b92', 1);
     ctx.fillStyle = o.hp ? '#ff9b74' : '#75f7df'; ctx.beginPath(); ctx.arc(3, -1, Math.max(3, r * .2 / p.p), 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
@@ -160,9 +172,12 @@
     const p = project(o.x, o.y, o.z), s = p.p;
     ctx.save(); ctx.translate(p.x, p.y); ctx.scale(s, s);
     ctx.shadowBlur = 24; ctx.shadowColor = '#ff375e';
-    poly([{ x: -174, y: -3 }, { x: -118, y: -50 }, { x: -54, y: -36 }, { x: -24, y: -66 }, { x: 34, y: -61 }, { x: 73, y: -28 }, { x: 145, y: -15 }, { x: 171, y: 0 }, { x: 125, y: 22 }, { x: 76, y: 30 }, { x: 48, y: 62 }, { x: -30, y: 48 }, { x: -90, y: 28 }, { x: -156, y: 20 }], '#382b45', '#ff8391', 3);
-    poly([{ x: -44, y: -26 }, { x: 24, y: -30 }, { x: 50, y: 0 }, { x: 20, y: 28 }, { x: -43, y: 23 }, { x: -61, y: 0 }], '#f24f76', '#ffd0a1', 3);
-    ctx.fillStyle = '#fff6b2'; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill();
+    const wings = [{ x: -174, y: -3 }, { x: -118, y: -50 }, { x: -54, y: -36 }, { x: -24, y: -66 }, { x: 34, y: -61 }, { x: 73, y: -28 }, { x: 145, y: -15 }, { x: 171, y: 0 }, { x: 125, y: 22 }, { x: 76, y: 30 }, { x: 48, y: 62 }, { x: -30, y: 48 }, { x: -90, y: 28 }, { x: -156, y: 20 }];
+    extrudedPanel(wings, 13, '#526273', '#242e3c', '#ffc0c8', 3);
+    poly([{ x: -112, y: -35 }, { x: -43, y: -25 }, { x: -74, y: 13 }, { x: -142, y: 11 }], '#687e91', '#b5d0dc', 1.5);
+    poly([{ x: 45, y: -48 }, { x: 115, y: -20 }, { x: 146, y: -5 }, { x: 79, y: 2 }], '#8c6b80', '#ffd2cf', 1.5);
+    extrudedPanel([{ x: -44, y: -26 }, { x: 24, y: -30 }, { x: 50, y: 0 }, { x: 20, y: 28 }, { x: -43, y: 23 }, { x: -61, y: 0 }], 8, '#e15c78', '#80354f', '#ffe0c7', 2);
+    ctx.fillStyle = '#fff6b2'; ctx.beginPath(); ctx.ellipse(0, 0, 14, 10, 0, 0, Math.PI * 2); ctx.fill();
     for (const x of [-117, 110]) { ctx.fillStyle = '#ffb659'; ctx.fillRect(x - 13, -7, 26, 14); }
     ctx.restore();
     const barW = 210 * s, barY = p.y - 89 * s;
@@ -205,11 +220,15 @@
 
   function drawShip() {
     if (state.invincible > 0 && Math.floor(state.time * 13) % 2) return;
-    const p = project(state.player.x, state.player.y, .91), s = p.p;
+    const p = project(state.player.x, state.player.y, .94), s = p.p;
     ctx.save(); ctx.translate(p.x, p.y); ctx.scale(s, s);
     ctx.shadowBlur = state.invincible > 0 ? 25 : 12; ctx.shadowColor = '#4ce9ff';
-    poly([{ x: 0, y: -34 }, { x: 30, y: 15 }, { x: 13, y: 10 }, { x: 8, y: 30 }, { x: -8, y: 30 }, { x: -13, y: 10 }, { x: -30, y: 15 }], '#c5faff', '#37d9ef', 2);
-    poly([{ x: 0, y: -20 }, { x: 8, y: 7 }, { x: 0, y: 2 }, { x: -8, y: 7 }], '#188da5', '#a8fbff', 1);
+    const hull = [{ x: 0, y: -44 }, { x: 14, y: -8 }, { x: 48, y: 20 }, { x: 17, y: 16 }, { x: 9, y: 37 }, { x: -9, y: 37 }, { x: -17, y: 16 }, { x: -48, y: 20 }, { x: -14, y: -8 }];
+    extrudedPanel(hull, 8, '#8caab5', '#38515f', '#e6fdff', 2);
+    poly([{ x: -14, y: -8 }, { x: 0, y: -44 }, { x: -5, y: 11 }, { x: -17, y: 16 }, { x: -48, y: 20 }], '#d8f7f8', '#f4ffff', 1.2);
+    poly([{ x: 0, y: -44 }, { x: 14, y: -8 }, { x: 48, y: 20 }, { x: 17, y: 16 }, { x: 5, y: 11 }], '#4b8294', '#c4f9ff', 1.2);
+    poly([{ x: -5, y: 10 }, { x: 5, y: 10 }, { x: 9, y: 37 }, { x: -9, y: 37 }], '#e9ffff', '#71dced', 1);
+    poly([{ x: -9, y: -5 }, { x: 0, y: -34 }, { x: 9, y: -5 }, { x: 0, y: 1 }], '#1a7188', '#abf6ff', 1.2);
     ctx.fillStyle = '#ffb35d'; ctx.beginPath(); ctx.moveTo(-7, 27); ctx.lineTo(0, 42 + Math.sin(state.time * 35) * 4); ctx.lineTo(7, 27); ctx.fill();
     if (state.invincible > 0) {
       ctx.beginPath(); ctx.ellipse(0, 0, 44, 52, 0, 0, Math.PI * 2); ctx.strokeStyle = '#8dffe8aa'; ctx.lineWidth = 2; ctx.stroke();
@@ -236,17 +255,17 @@
     state.sections++;
     if (state.sections % 7 === 0) {
       state.bossActive = true;
-      state.objects.push({ type: 'boss', z: .12, x: rand(-.1, .1), y: 0, hp: 20, maxHp: 20, fireTimer: .7 });
+      state.objects.push({ type: 'boss', z: .12, x: rand(-.1, .1), y: 0, hp: 12, maxHp: 12, fireTimer: .7 });
       return;
     }
     const pick = Math.random();
     if (pick < .55) {
-      state.objects.push({ type: 'wall', z: .03, gap: rand(-.58, .58), gapWidth: Math.max(.48, .63 - state.distance / 3000), hit: false });
+      state.objects.push({ type: 'wall', z: .03, gap: rand(-.36, .36), gapWidth: Math.max(.74, .88 - state.distance / 9000), hit: false });
     } else if (pick < .78) {
-      state.objects.push({ type: 'gate', z: .03, x: 0, y: 0, hp: 4, fireTimer: rand(1, 1.8), hit: false });
+      state.objects.push({ type: 'gate', z: .03, x: 0, y: 0, hp: 3, fireTimer: rand(1.4, 2), hit: false });
     } else {
       const side = Math.random() < .5 ? -1 : 1;
-      state.objects.push({ type: 'turret', z: .03, x: side * rand(.43, .72), y: rand(-.4, .4), hp: 3, fireTimer: rand(.6, 1.3), hit: false });
+      state.objects.push({ type: 'turret', z: .03, x: side * rand(.36, .62), y: rand(-.32, .32), hp: 2, fireTimer: rand(1.1, 1.8), hit: false });
     }
     if (state.sections > 1 && state.sections % 4 === 0) {
       state.objects.push({ type: 'power', z: .08, x: rand(-.56, .56), y: rand(-.5, .5) });
@@ -310,15 +329,15 @@
   function update(dt) {
     state.time += dt; state.invincible = Math.max(0, state.invincible - dt);
     state.shake = Math.max(0, state.shake - dt * 24); state.flash = Math.max(0, state.flash - dt * 2.2);
-    state.speed = Math.min(.43, .2 + state.distance / 5000);
+    state.speed = Math.min(.34, .18 + state.distance / 7000);
     state.distance += dt * state.speed * 105;
     const moveX = (keys.has('ArrowRight') || keys.has('KeyD') ? 1 : 0) - (keys.has('ArrowLeft') || keys.has('KeyA') ? 1 : 0);
     const moveY = (keys.has('ArrowDown') || keys.has('KeyS') ? 1 : 0) - (keys.has('ArrowUp') || keys.has('KeyW') ? 1 : 0);
     state.player.x = clamp(state.player.x + moveX * dt * 1.9, -.86, .86);
     state.player.y = clamp(state.player.y + moveY * dt * 1.7, -.78, .78);
     if (keys.has('Space')) { state.time - (state.lastAutoFire || 0) > .17 && fire(); state.lastAutoFire = state.time; }
-    state.spawnTimer -= dt * (1 + state.distance / 2400);
-    if (state.spawnTimer <= 0) { spawnSection(); state.spawnTimer = Math.max(.73, rand(1.05, 1.4) - state.distance / 8500); }
+    state.spawnTimer -= dt * (1 + state.distance / 4000);
+    if (state.spawnTimer <= 0) { spawnSection(); state.spawnTimer = Math.max(.95, rand(1.35, 1.65) - state.distance / 11000); }
 
     for (const o of state.objects) {
       o.prevZ = o.z;
@@ -342,7 +361,7 @@
         // Check the full movement segment: a fast bolt can cross a target between frames.
         const crossedTargetPlane = shot.prevZ >= o.prevZ && shot.z <= o.z;
         if (!crossedTargetPlane && Math.abs(shot.z - o.z) > .065) continue;
-        const hitRadius = o.type === 'boss' ? .48 : o.type === 'gate' ? .27 : .28;
+        const hitRadius = o.type === 'boss' ? .72 : o.type === 'gate' ? .4 : .38;
         if (Math.hypot(shot.x - o.x, shot.y - o.y) < hitRadius) {
           o.hp--; state.shots.splice(i, 1);
           if (o.hp <= 0) {
