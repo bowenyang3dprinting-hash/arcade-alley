@@ -7,4 +7,11 @@
 .minecraft-sun{position:absolute;right:20%;top:22px;width:28px;height:28px;background:#ffe179;box-shadow:0 0 20px #ffe17988}
 .minecraft-hill{position:absolute;left:-5%;right:-5%;bottom:22px;height:55px;background:linear-gradient(90deg,#398551 0 18%,#63a84e 18% 42%,#398551 42% 65%,#63a84e 65%);clip-path:polygon(0 45%,20% 45%,20% 10%,42% 10%,42% 38%,63% 38%,63% 0,82% 0,82% 35%,100% 35%,100% 100%,0 100%)}
 .minecraft-block{position:absolute;left:38%;bottom:45px;width:34px;height:34px;background:linear-gradient(180deg,#68ad48 0 32%,#95633b 32% 100%);border:2px solid #d6f28d;box-shadow:0 6px 0 #64452f;transform:rotate(-5deg)}
+.card-trench .card-art{background:linear-gradient(150deg,#17384c,#101623)}
+.art-trench:before,.art-trench:after{content:"";position:absolute;top:18px;bottom:20px;width:1px;background:#79eaff77;box-shadow:0 0 10px #5edbf055}
+.art-trench:before{left:28%;transform:skewY(25deg)}
+.art-trench:after{right:28%;transform:skewY(-25deg)}
+.trench-card-grid{position:absolute;inset:20px 24% 20px;border:1px solid #6ee9ff77;transform:perspective(90px) rotateX(9deg);background:repeating-linear-gradient(0deg,transparent 0 18px,#7bdff155 19px 20px)}
+.trench-card-ship{position:absolute;left:48%;top:52px;color:#c4fbff;font-size:32px;text-shadow:0 0 14px #4beaff;transform:rotate(0deg)}
+.trench-card-bolt{position:absolute;right:24%;top:41px;color:#ff7890;font-size:24px;text-shadow:0 0 12px #ff536f}
 
