@@ -30,10 +30,16 @@
   }
   state = freshState();
 
-  // A perspective projection maps the trench's square cross-section to the screen.
+  // An off-axis projection puts the camera slightly above and to one side of the ship.
+  // The shifting vanishing point makes the floor and right wall read as angled planes.
   function project(x, y, z) {
-    const p = 0.13 + z * 0.91;
-    return { x: W * 0.5 + x * 282 * p, y: H * 0.49 + y * 191 * p + 18 * p, p };
+    const p = 0.11 + z * 0.96;
+    const depth = 1 - z;
+    return {
+      x: W * 0.5 + x * 282 * p - depth * 64,
+      y: H * 0.47 + y * 191 * p + 18 * p + depth * 54,
+      p
+    };
   }
   function poly(points, fill, stroke, width = 1) {
     ctx.beginPath();
@@ -54,7 +60,7 @@
 
   function drawBackground() {
     const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#050812'); sky.addColorStop(.53, '#0a1624'); sky.addColorStop(1, '#111b27');
+    sky.addColorStop(0, '#080b10'); sky.addColorStop(.53, '#141920'); sky.addColorStop(1, '#252a30');
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
     // Stars outside the trench drift toward the vanishing point.
     for (let i = 0; i < 70; i++) {
@@ -66,36 +72,39 @@
       ctx.fillStyle = `rgba(151,218,255,${a})`;
       ctx.fillRect(x, y, z > .65 ? 2 : 1, z > .65 ? 2 : 1);
     }
-    const hL = project(-1, 0, 0), hR = project(1, 0, 0);
-    const fL = project(-1, 1, 1), fR = project(1, 1, 1);
-    const cL = project(-1, -1, 1), cR = project(1, -1, 1);
-    poly([hL, fL, fR, hR], '#18232e', '#496071', 2);
-    poly([hL, cL, cR, hR], '#111e2c', '#496071', 2);
-    poly([hL, hR, fR, fL], '#111e2b', '#344c5e', 1);
+    const farTL = project(-1, -1, 0), farTR = project(1, -1, 0);
+    const farBL = project(-1, 1, 0), farBR = project(1, 1, 0);
+    const nearTL = project(-1, -1, 1), nearTR = project(1, -1, 1);
+    const nearBL = project(-1, 1, 1), nearBR = project(1, 1, 1);
+    // Separate ceiling, floor, and side walls make the camera angle readable.
+    poly([farBL, nearBL, nearBR, farBR], '#b9bdc0', '#f0f1f2', 2);
+    poly([farTL, nearTL, nearTR, farTR], '#4b5156', '#9da3a8', 2);
+    poly([farTL, nearTL, nearBL, farBL], '#777d82', '#c7cbce', 2);
+    poly([farTR, nearTR, nearBR, farBR], '#555b60', '#a5abb0', 2);
     // Receding floor and ceiling panels give a clear forward-motion cue.
     for (let i = 0; i < 13; i++) {
       const z = ((i / 13) + (state.time * state.speed * .35)) % 1;
       const topL = project(-1, -1, z), topR = project(1, -1, z);
       const lowL = project(-1, 1, z), lowR = project(1, 1, z);
-      const fade = Math.round(20 + z * 58);
-      line(topL, topR, `rgba(111,171,195,${fade / 255})`, 1 + z * 1.4);
-      line(lowL, lowR, `rgba(111,171,195,${fade / 255})`, 1 + z * 1.4);
+      const fade = Math.round(34 + z * 70);
+      line(topL, topR, `rgba(240,243,245,${fade / 255})`, 1 + z * 1.4);
+      line(lowL, lowR, `rgba(30,35,39,${fade / 255})`, 1 + z * 1.4);
     }
     for (const x of [-.5, 0, .5]) {
-      line(project(x, -1, 0), project(x, -1, 1), '#304756', 1);
-      line(project(x, 1, 0), project(x, 1, 1), '#304756', 1);
+      line(project(x, -1, 0), project(x, -1, 1), '#777d82', 1);
+      line(project(x, 1, 0), project(x, 1, 1), '#777d82', 1);
     }
     // Wall ribs.
     for (let i = 0; i < 8; i++) {
       const z = ((i / 8) + state.time * state.speed * .24) % 1;
       const a = project(-1, -1, z), b = project(-1, 1, z);
       const c = project(1, -1, z), d = project(1, 1, z);
-      line(a, b, '#293c4b', 1 + z * 2);
-      line(c, d, '#354b5a', 1 + z * 2);
+      line(a, b, '#c3c7ca', 1 + z * 2);
+      line(c, d, '#d6d9db', 1 + z * 2);
     }
     // Bright rails help show the safe flight envelope.
-    line(project(-1, 1, 0), project(-1, 1, 1), '#3e91a3', 2);
-    line(project(1, 1, 0), project(1, 1, 1), '#3e91a3', 2);
+    line(project(-1, 1, 0), project(-1, 1, 1), '#e1e4e6', 3);
+    line(project(1, 1, 0), project(1, 1, 1), '#8a9298', 3);
   }
 
   function drawWall(o) {
@@ -272,7 +281,7 @@
 
   function fire() {
     if (!state.running || state.shots.length > 8) return;
-    state.shots.push({ x: state.player.x, y: state.player.y, z: .83 });
+    state.shots.push({ x: state.player.x, y: state.player.y, z: .83, prevZ: .83 });
   }
 
   window.addEventListener('keydown', e => {
@@ -312,6 +321,7 @@
     if (state.spawnTimer <= 0) { spawnSection(); state.spawnTimer = Math.max(.73, rand(1.05, 1.4) - state.distance / 8500); }
 
     for (const o of state.objects) {
+      o.prevZ = o.z;
       o.z += dt * state.speed * (o.type === 'boss' ? .72 : 1);
       if ((o.type === 'gate' || o.type === 'turret' || o.type === 'boss') && o.hp > 0) {
         o.fireTimer -= dt;
@@ -322,14 +332,17 @@
         }
       }
     }
-    for (const shot of state.shots) shot.z -= dt * 1.13;
+    for (const shot of state.shots) { shot.prevZ = shot.z; shot.z -= dt * 1.13; }
     for (const bolt of state.bolts) { bolt.z += dt * .43; bolt.x += bolt.vx * dt; bolt.y += bolt.vy * dt; }
 
     for (let i = state.shots.length - 1; i >= 0; i--) {
       const shot = state.shots[i];
       for (const o of state.objects) {
-        if (o.hp === undefined || o.hp <= 0 || Math.abs(shot.z - o.z) > .065) continue;
-        const hitRadius = o.type === 'boss' ? .4 : o.type === 'gate' ? .19 : .2;
+        if (o.hp === undefined || o.hp <= 0) continue;
+        // Check the full movement segment: a fast bolt can cross a target between frames.
+        const crossedTargetPlane = shot.prevZ >= o.prevZ && shot.z <= o.z;
+        if (!crossedTargetPlane && Math.abs(shot.z - o.z) > .065) continue;
+        const hitRadius = o.type === 'boss' ? .48 : o.type === 'gate' ? .27 : .28;
         if (Math.hypot(shot.x - o.x, shot.y - o.y) < hitRadius) {
           o.hp--; state.shots.splice(i, 1);
           if (o.hp <= 0) {
