@@ -30,7 +30,7 @@ jobs:
       - name: Prepare public files
         run: |
           mkdir public-site
-          cp index.html style.css game.js public-site/
+          cp index.html style.css game.js arcade-extra.css public-site/
           cp -R games public-site/games
 
       - name: Upload site artifact
