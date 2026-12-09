@@ -29,19 +29,21 @@
     .trench-card p{font-size:13px;line-height:1.55;color:#bfced8;margin:0 auto 18px;max-width:340px}
     .trench-play{border:1px solid #a3f8ff;background:#46dff5;color:#08121a;border-radius:8px;padding:12px 23px;font:800 13px var(--sans);cursor:pointer;min-height:46px;box-shadow:0 0 24px #42dbef38}
     .trench-play:active{transform:translateY(1px)}
-    .trench-controls{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:10px 2px 6px}
+    .trench-controls{display:grid;grid-template-columns:118px minmax(0,1fr) 106px;align-items:center;gap:12px;padding:10px 2px 6px}
     .trench-help{color:#9eacba;font-size:11px;line-height:1.7}
     .trench-help b{color:#e9f8ff;font-weight:600}
-    .touch-pad{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0 2px;touch-action:none;user-select:none;-webkit-user-select:none}
+    .touch-pad{display:flex;align-items:center;justify-content:center;padding:4px 0 2px;touch-action:none;user-select:none;-webkit-user-select:none}
     .dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,48px);gap:5px}
     .pilot-button{border:1px solid #37627a;background:linear-gradient(150deg,#183047,#101a2a);color:#dffaff;border-radius:11px;font:700 20px var(--sans);min-width:48px;min-height:46px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 1px #ffffff12,0 4px 10px #0005}
     .pilot-button:active,.pilot-button.is-pressed{background:#176176;color:#fff;border-color:#69eaff;box-shadow:0 0 18px #42dff455}
     .dpad .up{grid-column:2;grid-row:1}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}
     .pilot-button.fire{width:102px;height:88px;border-radius:50%;font-size:13px;letter-spacing:.08em;background:radial-gradient(circle at 50% 35%,#1a586b,#142238 74%);border-color:#3b8da0;color:#77efff}
+    .trench-help{grid-column:1/-1;text-align:center}
     .trench-foot{text-align:center;color:#697887;font:9px var(--mono);letter-spacing:.06em;padding:8px 0 16px}
-    @media(max-width:760px){.trench-shell{padding-left:12px;padding-right:12px}.trench-page .game-top{height:54px}.trench-heading{padding-top:10px}.trench-controls{grid-template-columns:1fr}.trench-help{text-align:center}.trench-frame{border-radius:9px}.trench-hud{inset:6px 8px auto}.trench-hud strong{font-size:17px}.trench-status{font-size:9px}}
+    @media(max-width:760px){.trench-shell{padding-left:12px;padding-right:12px}.trench-page .game-top{height:54px}.trench-heading{padding-top:10px}.trench-controls{grid-template-columns:94px minmax(0,1fr) 84px;gap:7px}.trench-frame{border-radius:9px}.trench-hud{inset:6px 8px auto}.trench-hud strong{font-size:17px}.trench-status{font-size:9px}}
     @media(max-width:420px){.trench-heading{align-items:center}.trench-heading p{max-width:245px}.trench-status{max-width:68px;white-space:normal;text-align:right;line-height:1.5}.dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,43px);gap:4px}.pilot-button{min-width:44px;min-height:42px}.pilot-button.fire{width:82px;height:82px}}
-    @media(orientation:landscape) and (max-height:560px){.trench-page .game-top{height:46px}.trench-heading{padding:5px 2px}.trench-heading p{display:none}.trench-frame{width:min(100%,85.4dvh)}.trench-controls{grid-template-columns:1fr auto;padding-top:5px}.touch-pad{padding:0}.dpad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,36px);gap:3px}.pilot-button{min-width:38px;min-height:35px;border-radius:8px}.pilot-button.fire{width:66px;height:66px}.trench-help{font-size:10px}.trench-foot{padding:4px}}
+    @media(max-width:520px){.trench-controls{grid-template-columns:80px minmax(0,1fr) 72px;gap:4px}.dpad{grid-template-columns:repeat(3,26px);grid-template-rows:repeat(2,30px);gap:2px}.pilot-button{min-width:25px;min-height:30px;font-size:14px;border-radius:7px}.pilot-button.fire{width:68px;height:68px;font-size:10px}}
+    @media(orientation:landscape) and (max-height:560px){.trench-page .game-top{height:46px}.trench-heading{padding:5px 2px}.trench-heading p{display:none}.trench-frame{width:min(100%,85.4dvh)}.trench-controls{grid-template-columns:74px minmax(0,1fr) 74px;padding-top:5px}.touch-pad{padding:0}.dpad{grid-template-columns:repeat(3,32px);grid-template-rows:repeat(2,30px);gap:2px}.pilot-button{min-width:30px;min-height:29px;border-radius:7px}.pilot-button.fire{width:64px;height:64px}.trench-help{font-size:10px}.trench-foot{padding:4px}}
   </style>
 </head>
 <body class="game-page trench-page">
@@ -49,21 +51,24 @@
     <header class="game-top"><a class="brand" href="../index.html"><span class="brand-mark">A</span> ARCADE<span class="brand-dim">ALLEY</span></a><a class="back-link" href="../index.html">← All games</a></header>
     <section class="trench-heading"><div><p class="eyebrow">ARCADE ALLEY · ORIGINAL SPACE RUNNER</p><h1>Trench Pilot</h1><p>Thread the gaps. Break the gates. Make it past the carrier.</p></div><span class="trench-status" id="stage-label">FLIGHT 01</span></section>
     <main>
-      <div class="trench-frame">
-        <canvas id="trench-canvas" width="960" height="540" aria-label="Trench Pilot space game"></canvas>
-        <div class="trench-hud" aria-live="polite"><div>DISTANCE<strong id="distance">0000</strong></div><div class="trench-hud-right"><div>HULL</div><div class="trench-lives" id="lives">♥ ♥ ♥</div></div></div>
-        <div class="trench-overlay" id="overlay"><div class="trench-card"><p class="eyebrow" id="over-kicker">PILOT BRIEFING</p><h2 id="over-title">Ready for launch?</h2><p id="over-copy">The ship flies forward on its own. Steer through barrier gaps, shoot the gate cores, and dodge incoming fire. Clear the carrier to go farther.</p><button class="trench-play" id="start-button">Start flight&nbsp; →</button></div></div>
-      </div>
-      <div class="trench-controls"><div class="trench-help"><b>Keyboard:</b> WASD / arrows to steer · Space to fire &nbsp; <b>Touch:</b> hold the pad to steer, hold FIRE to shoot.</div>
-        <div class="touch-pad" aria-label="Touch flight controls">
+      <div class="trench-controls">
+        <div class="touch-pad touch-left" aria-label="Steering controls">
           <div class="dpad"><button class="pilot-button up" data-key="ArrowUp" aria-label="Steer up">▲</button><button class="pilot-button left" data-key="ArrowLeft" aria-label="Steer left">◀</button><button class="pilot-button down" data-key="ArrowDown" aria-label="Steer down">▼</button><button class="pilot-button right" data-key="ArrowRight" aria-label="Steer right">▶</button></div>
+        </div>
+        <div class="trench-frame">
+          <canvas id="trench-canvas" width="960" height="540" aria-label="Trench Pilot space game"></canvas>
+          <div class="trench-hud" aria-live="polite"><div>DISTANCE<strong id="distance">0000</strong></div><div class="trench-hud-right"><div>HULL</div><div class="trench-lives" id="lives">♥ ♥ ♥</div></div></div>
+          <div class="trench-overlay" id="overlay"><div class="trench-card"><p class="eyebrow" id="over-kicker">PILOT BRIEFING</p><h2 id="over-title">Ready for launch?</h2><p id="over-copy">The ship flies forward on its own. Steer through barrier gaps, shoot the gate cores, and dodge incoming fire. Clear the carrier to go farther.</p><button class="trench-play" id="start-button">Start flight&nbsp; →</button></div></div>
+        </div>
+        <div class="touch-pad touch-right" aria-label="Firing controls">
           <button class="pilot-button fire" data-key="Space" aria-label="Fire laser">FIRE</button>
         </div>
+        <div class="trench-help"><b>Keyboard:</b> WASD / arrows to steer · Space to fire &nbsp; <b>Touch:</b> left pad steers, right button fires.</div>
       </div>
     </main>
     <footer class="trench-foot">ORIGINAL ARCADE ALLEY GAME · BUILT FOR KEYBOARD AND TOUCH</footer>
   </div>
-  <script src="trench-pilot.js?v=694d87d4"></script>
+  <script src="trench-pilot.js?v=d540cefb"></script>
 </body>
 </html>
 
