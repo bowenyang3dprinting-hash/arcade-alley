@@ -14,4 +14,12 @@
 .trench-card-grid{position:absolute;inset:20px 24% 20px;border:1px solid #6ee9ff77;transform:perspective(90px) rotateX(9deg);background:repeating-linear-gradient(0deg,transparent 0 18px,#7bdff155 19px 20px)}
 .trench-card-ship{position:absolute;left:48%;top:52px;color:#c4fbff;font-size:32px;text-shadow:0 0 14px #4beaff;transform:rotate(0deg)}
 .trench-card-bolt{position:absolute;right:24%;top:41px;color:#ff7890;font-size:24px;text-shadow:0 0 12px #ff536f}
+.card-scibowl .card-art{background:radial-gradient(circle at 50% 55%,#235976,#132338 72%)}
+.bowl-orbit{position:absolute;left:33%;top:17px;width:86px;height:86px;border:1px solid #88edffbb;border-radius:50%;transform:rotate(-24deg) scaleY(.42);box-shadow:0 0 18px #55dffc44}
+.bowl-atom{position:absolute;left:46%;top:33px;color:#99f3ff;font-size:38px;text-shadow:0 0 16px #58daff}
+.bowl-chip{position:absolute;right:21%;bottom:25px;color:#ffe196;font:800 11px var(--mono);letter-spacing:.1em;border:1px solid #ffe19699;border-radius:5px;padding:4px 6px}
+.card-shoalwing .card-art{background:linear-gradient(155deg,#28556a,#0c1b2b 72%)}
+.shoalwing-sky{position:absolute;inset:0;background:radial-gradient(circle at 70% 28%,#ffe0aa 0 2px,transparent 3px),radial-gradient(circle at 22% 35%,#8feaff 0 1px,transparent 2px),radial-gradient(circle at 79% 70%,#8feaff 0 1px,transparent 2px),linear-gradient(transparent 67%,#13384a 68%)}
+.shoalwing-plane{position:absolute;left:42%;top:43px;color:#ffe0a0;font-size:40px;text-shadow:0 0 14px #ffb360;transform:rotate(90deg)}
+.shoalwing-contact{position:absolute;right:25%;top:32px;color:#ff7c64;font-size:22px;text-shadow:0 0 13px #ff5944}
 

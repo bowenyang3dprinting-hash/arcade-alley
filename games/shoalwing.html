@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10121b">
+  <title>Shoalwing — Arcade Alley</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .shoalwing-page{min-height:100vh;min-height:100dvh;overflow:hidden}
+    .shoalwing-shell{max-width:1180px;margin:0 auto;padding:0 24px}
+    .shoalwing-frame{display:block;width:100%;height:calc(100vh - 98px);height:calc(100dvh - 98px);min-height:360px;margin:12px 0 24px;border:1px solid #333644;border-radius:12px;background:#0b1b2a}
+    @media(max-width:760px){.shoalwing-shell{padding:0 12px}.shoalwing-page .game-top{height:54px}.shoalwing-frame{height:calc(100vh - 78px);height:calc(100dvh - 78px);min-height:340px;margin-top:10px}}
+  </style>
+</head>
+<body class="game-page shoalwing-page">
+  <div class="shoalwing-shell">
+    <header class="game-top">
+      <a class="brand" href="../index.html"><span class="brand-mark">A</span> ARCADE<span class="brand-dim">ALLEY</span></a>
+      <a class="back-link" href="../index.html">← All games</a>
+    </header>
+    <main>
+      <iframe class="shoalwing-frame" src="shoalwing-original.html" title="Shoalwing" allow="fullscreen; autoplay" allowfullscreen></iframe>
+    </main>
+  </div>
+</body>
+</html>
+
